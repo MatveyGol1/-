@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Калькулятор личной инфляции</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body { font-family: Arial; max-width: 600px; margin: auto; padding: 20px; }
+    input, button { width: 100%; padding: 10px; margin: 8px 0; }
+    button { background: #222; color: white; border: none; cursor: pointer; }
+    #result { font-weight: bold; margin-top: 15px; }
+  </style>
+</head>
+<body>
+
+<h2>Калькулятор личной инфляции</h2>
+
+<label>Расходы в прошлом году (₽)</label>
+<input id="old" type="number">
+
+<label>Расходы в текущем году (₽)</label>
+<input id="new" type="number">
+
+<button onclick="calc()">Рассчитать</button>
+
+<p id="result"></p>
+
+<script>
+function calc() {
+  const oldVal = parseFloat(document.getElementById("old").value);
+  const newVal = parseFloat(document.getElementById("new").value);
+
+  if (!oldVal || oldVal <= 0 || !newVal) {
+    document.getElementById("result").innerText =
+      "Введите корректные данные";
+    return;
+  }
+
+  const infl = ((newVal / oldVal) - 1) * 100;
+  document.getElementById("result").innerText =
+    "Ваша личная инфляция: " + infl.toFixed(2) + "%";
+}
+</script>
+
+</body>
+</html>
